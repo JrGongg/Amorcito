@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>8M · Para Ti</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&family=Playfair+Display:ital,wght@1,400;1,700&family=Raleway:wght@100;200;300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --rose:#c0396b;--blush:#f0a0b8;--deep:#08020a;
+  --gold:#e8c97a;--cream:#fdf0f4;--ink:#0d0310;
+}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;touch-action:manipulation;}
+
+#cvs{position:fixed;inset:0;width:100%;height:100%;z-index:1;}
+
+/* ── Film grain ── */
+#grain{
+  position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px;animation:gAnim .12s steps(1) infinite;
+}
+@keyframes gAnim{
+  0%{background-position:0 0}10%{background-position:-5% -10%}20%{background-position:-15% 5%}
+  30%{background-position:7% -25%}40%{background-position:-5% 25%}50%{background-position:-15% 10%}
+  60%{background-position:15% 0}70%{background-position:0 15%}80%{background-position:3% 35%}
+  90%{background-position:-10% 10%}100%{background-position:9% 10%}
+}
+
+/* ── Letterbox bars ── */
+.bar{position:fixed;left:0;right:0;background:#000;z-index:8;transition:height 1.8s cubic-bezier(.77,0,.175,1);}
+#bt{top:0;height:90px;}
+#bb{bottom:0;height:90px;}
+.open #bt{height:0;}
+.open #bb{height:0;}
+
+/* ── UI overlay ── */
+#ui{position:fixed;inset:0;z-index:5;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+
+/* ── Generic scene wrapper ── */
+.sc{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:0 2.2rem;text-align:center;
+  opacity:0;transition:opacity .6s ease;pointer-events:none;
+}
+.sc.on{opacity:1;pointer-events:auto;}
+
+/* ── Scene 0: Tap to start ── */
+#s0 .tap-ring{
+  width:clamp(80px,22vw,110px);height:clamp(80px,22vw,110px);
+  border-radius:50%;border:1px solid rgba(232,201,122,.35);
+  display:flex;align-items:center;justify-content:center;
+  animation:ringPulse 2.2s ease-in-out infinite;
+  cursor:pointer;pointer-events:auto;
+}
+#s0 .tap-ring span{font-size:clamp(28px,8vw,44px);}
+@keyframes ringPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(192,57,107,.5),0 0 0 0 rgba(232,201,122,.3);}
+  50%{box-shadow:0 0 0 18px rgba(192,57,107,.1),0 0 0 36px rgba(232,201,122,.05);}
+}
+#s0 .tap-label{
+  margin-top:1.8rem;font-family:'Raleway',sans-serif;font-weight:200;
+  letter-spacing:.4em;font-size:clamp(9px,2.2vw,11px);color:rgba(232,201,122,.6);
+  text-transform:uppercase;animation:breathe 2s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* ── Scene 1: Date badge + 8M ── */
+#s1 .badge{
+  font-family:'Raleway',sans-serif;font-weight:100;letter-spacing:.42em;
+  font-size:clamp(8px,2vw,11px);color:rgba(232,201,122,.75);text-transform:uppercase;
+  margin-bottom:1.2rem;
+  animation:fadeUp .8s ease both;
+}
+#s1 .eight{
+  font-family:'Playfair Display',serif;font-style:italic;font-weight:700;
+  font-size:clamp(100px,30vw,195px);line-height:.82;
+  background:linear-gradient(135deg,#e8c97a 0%,#fffae0 30%,#c0396b 65%,#e8c97a 100%);
+  background-size:300% 300%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 50px rgba(192,57,107,.45));
+  animation:shimmer 5s ease infinite,fadeUp .9s cubic-bezier(.22,1,.36,1) .3s both;
+}
+@keyframes shimmer{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+#s1 .tagline{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;
+  font-size:clamp(16px,4.5vw,24px);color:rgba(240,160,184,.9);
+  letter-spacing:.04em;margin-top:.5rem;
+  animation:fadeUp .9s ease .9s both;
+}
+#s1 .divLine{
+  width:0;height:1px;background:linear-gradient(90deg,transparent,#e8c97a,transparent);
+  margin:1.4rem auto;animation:lineGrow 1.2s ease 1.5s both;
+}
+@keyframes lineGrow{to{width:clamp(100px,40vw,220px)}}
+#s1 .subdate{
+  font-family:'Raleway',sans-serif;font-weight:200;letter-spacing:.3em;
+  font-size:clamp(8px,2vw,10px);color:rgba(232,201,122,.5);text-transform:uppercase;
+  animation:fadeUp .7s ease 1.8s both;
+}
+
+/* ── Scene 2: Typewriter ── */
+#s2 .msg-wrap{
+  max-width:320px;font-family:'Cormorant Garamond',serif;font-weight:300;
+  font-size:clamp(16px,4.3vw,21px);color:#f5dde7;line-height:1.95;
+}
+#s2 em{color:#e8c97a;font-style:italic;}
+.caret{display:inline-block;width:2px;height:1em;background:#e8c97a;vertical-align:middle;animation:cBlink .75s step-end infinite;}
+@keyframes cBlink{50%{opacity:0}}
+
+/* ── Scene 3: Rose placeholder text ── */
+#s3 .rose-title{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(22px,7vw,40px);color:rgba(240,160,184,.85);
+  margin-top:2rem;
+  text-shadow:0 0 30px rgba(192,57,107,.6);
+  animation:fadeUp .8s ease both;
+}
+
+/* ── Scene 4: Finale ── */
+#s4 .te-amo{
+  font-family:'Playfair Display',serif;font-style:italic;font-weight:700;
+  font-size:clamp(52px,16vw,96px);color:#fff;
+  text-shadow:0 0 20px rgba(192,57,107,.8),0 0 60px rgba(192,57,107,.4);
+  animation:heartGlow 1.8s ease-in-out infinite,fadeUp .7s ease both;
+}
+@keyframes heartGlow{
+  0%,100%{text-shadow:0 0 20px rgba(192,57,107,.7),0 0 50px rgba(192,57,107,.3);}
+  50%{text-shadow:0 0 40px rgba(192,57,107,1),0 0 90px rgba(232,201,122,.5),0 0 120px rgba(192,57,107,.3);}
+}
+#s4 .forever{
+  margin-top:1.2rem;font-family:'Raleway',sans-serif;font-weight:200;letter-spacing:.32em;
+  font-size:clamp(9px,2.5vw,12px);color:rgba(232,201,122,.75);text-transform:uppercase;
+  animation:fadeUp .8s ease .4s both;
+}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* ── Progress dots ── */
+#dots{
+  position:fixed;bottom:28px;left:0;right:0;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  z-index:9;pointer-events:none;
+}
+.dot{
+  width:5px;height:5px;border-radius:50%;
+  background:rgba(232,201,122,.25);transition:all .4s ease;
+}
+.dot.act{background:rgba(232,201,122,.85);transform:scale(1.5);}
+
+/* ── Touch hint ── */
+#hint{
+  position:fixed;bottom:52px;left:0;right:0;text-align:center;z-index:9;
+  font-family:'Raleway',sans-serif;font-weight:200;letter-spacing:.28em;
+  font-size:9px;color:rgba(255,255,255,.25);text-transform:uppercase;
+  pointer-events:none;animation:breathe 2.5s ease-in-out infinite;
+}
+
+/* ── Touch sparkle ── */
+.spark{
+  position:fixed;z-index:10;pointer-events:none;
+  font-size:20px;animation:sparkFly .9s ease forwards;
+  transform-origin:center;
+}
+@keyframes sparkFly{
+  0%{opacity:1;transform:translate(-50%,-50%) scale(1);}
+  100%{opacity:0;transform:translate(-50%,-160%) scale(0);}
+}
+</style>
+</head>
+<body>
+<canvas id="cvs"></canvas>
+<div id="grain"></div>
+<div id="bt" class="bar"></div>
+<div id="bb" class="bar"></div>
+
+<div id="ui">
+  <!-- Scene 0: Start -->
+  <div class="sc on" id="s0">
+    <div class="tap-ring" id="tapBtn"><span>🌹</span></div>
+    <div class="tap-label">toca para comenzar</div>
+  </div>
+
+  <!-- Scene 1: 8M reveal -->
+  <div class="sc" id="s1">
+    <div class="badge">8 de Marzo · Día Internacional de la Mujer</div>
+    <div class="eight">8M</div>
+    <div class="tagline">Para la mujer más especial de mi vida</div>
+    <div class="divLine"></div>
+    <div class="subdate">2025 · Con todo mi amor</div>
+  </div>
+
+  <!-- Scene 2: Message -->
+  <div class="sc" id="s2">
+    <div class="msg-wrap" id="msgEl"></div>
+  </div>
+
+  <!-- Scene 3: Rose blooming (drawn on canvas, title over it) -->
+  <div class="sc" id="s3">
+    <div class="rose-title" id="roseTitle"></div>
+  </div>
+
+  <!-- Scene 4: Finale -->
+  <div class="sc" id="s4">
+    <div class="te-amo">Te Amo</div>
+    <div class="forever">siempre · para siempre · eternamente</div>
+  </div>
+</div>
+
+<div id="dots">
+  <div class="dot" id="d0"></div>
+  <div class="dot" id="d1"></div>
+  <div class="dot" id="d2"></div>
+  <div class="dot" id="d3"></div>
+  <div class="dot" id="d4"></div>
+</div>
+<div id="hint"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+//  CANVAS
+// ═══════════════════════════════════════════════════════
+const cvs = document.getElementById('cvs');
+const ctx = cvs.getContext('2d');
+let W, H;
+const resize = () => { W = cvs.width = innerWidth; H = cvs.height = innerHeight; };
+resize(); addEventListener('resize', resize);
+
+// ═══════════════════════════════════════════════════════
+//  WEB AUDIO  — Generative Ambient Music
+// ═══════════════════════════════════════════════════════
+let aCtx, master;
+function bootAudio() {
+  if (aCtx) return;
+  aCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+  // Master chain
+  master = aCtx.createGain();
+  master.gain.setValueAtTime(0, aCtx.currentTime);
+  master.gain.linearRampToValueAtTime(.18, aCtx.currentTime + 4);
+  master.connect(aCtx.destination);
+
+  // Reverb
+  const rev = aCtx.createConvolver();
+  const rLen = aCtx.sampleRate * 4;
+  const rBuf = aCtx.createBuffer(2, rLen, aCtx.sampleRate);
+  for (let c = 0; c < 2; c++) {
+    const d = rBuf.getChannelData(c);
+    for (let i = 0; i < rLen; i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/rLen, 2.2);
+  }
+  rev.buffer = rBuf;
+  const revG = aCtx.createGain(); revG.gain.value = .4;
+  rev.connect(revG); revG.connect(master);
+
+  // Dm pentatonic scale
+  const sc = [146.83,164.81,174.61,195.99,220,261.63,293.66,329.63,349.23,391.99,440,523.25];
+
+  const playNote = (f, t, dur, vol=.09, type='sine') => {
+    const o = aCtx.createOscillator();
+    const e = aCtx.createGain();
+    o.type = type; o.frequency.value = f;
+    e.gain.setValueAtTime(0, t);
+    e.gain.linearRampToValueAtTime(vol, t + .06);
+    e.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(e); e.connect(master); e.connect(rev);
+    o.start(t); o.stop(t + dur + .15);
+  };
+
+  // Arpeggiated melody
+  const pattern = [7,9,4,7,9,11,9,7,4,5,4,2,0,2,4,7];
+  const schedule = (start) => {
+    pattern.forEach((idx,i) => {
+      const t = start + i * .55;
+      playNote(sc[idx], t, .9);
+      if (i % 4 === 0) playNote(sc[Math.max(0,idx-7)], t, 1.8, .05);
+    });
+    setTimeout(() => schedule(aCtx.currentTime + .1), pattern.length * 550 - 100);
+  };
+  schedule(aCtx.currentTime + 1.5);
+
+  // Sub-bass drone
+  [73.42, 87.31, 110].forEach(f => {
+    const o = aCtx.createOscillator();
+    const g = aCtx.createGain(); g.gain.value = .025;
+    o.type = 'sine'; o.frequency.value = f;
+    o.connect(g); g.connect(rev);
+    o.start();
+  });
+
+  // High shimmer
+  [1760, 2093, 2637].forEach((f,i) => {
+    const o = aCtx.createOscillator();
+    const g = aCtx.createGain(); g.gain.value = .004;
+    const lfo = aCtx.createOscillator();
+    const lG = aCtx.createGain(); lG.gain.value = f * .003;
+    lfo.frequency.value = .12 + i*.05;
+    lfo.connect(lG); lG.connect(o.frequency);
+    lfo.start(); o.type = 'sine'; o.frequency.value = f;
+    o.connect(g); g.connect(rev);
+    o.start();
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+//  FIREWORKS
+// ═══════════════════════════════════════════════════════
+class FW {
+  constructor(x, y, col) {
+    this.dead = false;
+    this.pts = [];
+    const n = 55 + Math.random()*35 | 0;
+    for (let i = 0; i < n; i++) {
+      const a = (Math.PI*2/n)*i + Math.random()*.25;
+      const s = 1.2 + Math.random()*4.5;
+      this.pts.push({
+        x, y, vx: Math.cos(a)*s, vy: Math.sin(a)*s,
+        r: .7+Math.random()*2.2,
+        life:1, dec:.011+Math.random()*.017,
+        col, trail:[]
+      });
+    }
+  }
+  tick() {
+    let a = 0;
+    this.pts.forEach(p => {
+      if (p.life <= 0) return; a++;
+      p.trail.push({x:p.x, y:p.y});
+      if (p.trail.length > 6) p.trail.shift();
+      p.x += p.vx; p.y += p.vy;
+      p.vy += .055; p.vx *= .97; p.vy *= .97;
+      p.life -= p.dec;
+    });
+    if (!a) this.dead = true;
+  }
+  draw() {
+    this.pts.forEach(p => {
+      if (p.life <= 0) return;
+      p.trail.forEach((t,i) => {
+        ctx.beginPath();
+        ctx.arc(t.x, t.y, p.r*.45, 0, Math.PI*2);
+        ctx.fillStyle = `rgba(${p.col},${p.life*.25*(i/p.trail.length)})`;
+        ctx.fill();
+      });
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(${p.col},${p.life})`;
+      ctx.fill();
+    });
+  }
+}
+const fwColors = ['192,57,107','232,201,122','240,160,184','255,120,160','255,235,180'];
+const fw = [];
+const burst = (x, y, col) => fw.push(new FW(x, y, col || fwColors[Math.random()*fwColors.length|0]));
+
+// ═══════════════════════════════════════════════════════
+//  PETALS
+// ═══════════════════════════════════════════════════════
+class Petal {
+  constructor(fromX) {
+    this.x = fromX ?? Math.random()*W;
+    this.y = fromX ? H*(.1+Math.random()*.3) : -30 - Math.random()*H*.4;
+    this.vy = .6 + Math.random()*1.8;
+    this.vx = (Math.random()-.5)*1.2;
+    this.sz = 7 + Math.random()*18;
+    this.rot = Math.random()*Math.PI*2;
+    this.rv  = (Math.random()-.5)*.05;
+    this.a   = .45 + Math.random()*.5;
+    this.wb  = Math.random()*Math.PI*2;
+    this.wbs = .018 + Math.random()*.022;
+    this.hue = 315 + Math.random()*45;
+    this.dead = false;
+  }
+  tick() {
+    this.wb += this.wbs;
+    this.x += this.vx + Math.sin(this.wb)*.9;
+    this.y += this.vy;
+    this.rot += this.rv;
+    if (this.y > H + 60) this.dead = true;
+  }
+  draw() {
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    ctx.rotate(this.rot);
+    ctx.globalAlpha = this.a;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, this.sz*.55, this.sz, 0, 0, Math.PI*2);
+    const g = ctx.createRadialGradient(0,-this.sz*.25,0, 0,this.sz*.25,this.sz);
+    g.addColorStop(0,`hsla(${this.hue},85%,82%,1)`);
+    g.addColorStop(.5,`hsla(${this.hue},75%,58%,1)`);
+    g.addColorStop(1,`hsla(${this.hue},60%,38%,0)`);
+    ctx.fillStyle = g;
+    ctx.fill();
+    ctx.restore();
+    ctx.globalAlpha = 1;
+  }
+}
+const petals = [];
+let pTimer = 0;
+
+// ═══════════════════════════════════════════════════════
+//  AMBIENT PARTICLES
+// ═══════════════════════════════════════════════════════
+class Dust {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random()*W; this.y = Math.random()*H;
+    this.vx = (Math.random()-.5)*.35; this.vy = (Math.random()-.5)*.25-.08;
+    this.r = .3 + Math.random()*1.3;
+    this.a = .06 + Math.random()*.25;
+    this.c = Math.random()>.5 ? '192,57,107' : '232,201,122';
+    this.life = 1; this.dec = .0015 + Math.random()*.003;
+  }
+  tick() {
+    this.x+=this.vx; this.y+=this.vy; this.life-=this.dec;
+    if (this.life<=0||this.x<0||this.x>W||this.y<0||this.y>H) this.reset();
+  }
+  draw() {
+    ctx.beginPath(); ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${this.c},${this.a*this.life})`; ctx.fill();
+  }
+}
+const dust = Array.from({length:140}, () => new Dust());
+
+// ═══════════════════════════════════════════════════════
+//  BACKGROUND ORBS
+// ═══════════════════════════════════════════════════════
+const orbs = Array.from({length:10}, () => ({
+  x:Math.random()*W, y:Math.random()*H,
+  r:90+Math.random()*220,
+  dx:(Math.random()-.5)*.22, dy:(Math.random()-.5)*.22,
+  hue:Math.random()>.5?318:342, sat:50+Math.random()*30
+}));
+
+// ═══════════════════════════════════════════════════════
+//  ROSE (canvas drawn, layered petals)
+// ═══════════════════════════════════════════════════════
+let roseP = 0, roseA = 0;
+function drawRose(cx, cy, prog, ang) {
+  const totalLayers = 8;
+  for (let L = 0; L <= totalLayers; L++) {
+    const lp = Math.min(1, Math.max(0, (prog * (totalLayers+1)) - L));
+    if (lp <= 0) continue;
+    const n = 5 + L*3;
+    const br = 10 + L*15;
+    const ps = 8 + L*8;
+    for (let i = 0; i < Math.ceil(n*lp); i++) {
+      const a = (Math.PI*2/n)*i + ang*(1-L*.08) + L*.45;
+      const px = cx + Math.cos(a)*br;
+      const py = cy + Math.sin(a)*br*.65;
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(a + Math.PI/2);
+      const al = Math.min(1, (.45 + L*.065) * lp * 1.4);
+      const lt = 72 - L*7;
+      const g = ctx.createRadialGradient(0,-ps*.2,0, 0,ps*.3,ps);
+      g.addColorStop(0,`hsla(340,85%,${lt+22}%,${al})`);
+      g.addColorStop(.55,`hsla(332,78%,${lt}%,${al})`);
+      g.addColorStop(1,`hsla(320,62%,${lt-18}%,0)`);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, ps*.52, ps, 0, 0, Math.PI*2);
+      ctx.fillStyle = g;
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+  // Center glow
+  if (prog > .2) {
+    const cr = 9 * prog;
+    const cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, cr*2.5);
+    cg.addColorStop(0,`rgba(255,210,220,${prog*.9})`);
+    cg.addColorStop(.5,`rgba(192,57,107,${prog*.4})`);
+    cg.addColorStop(1,'transparent');
+    ctx.beginPath(); ctx.arc(cx, cy, cr*2.5, 0, Math.PI*2);
+    ctx.fillStyle = cg; ctx.fill();
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  SCENE SYSTEM
+// ═══════════════════════════════════════════════════════
+let scene = -1;
+let sTime = 0;
+const scenes = [null, {dur:6000}, {dur:9000}, {dur:7000}, {dur:Infinity}];
+const scEls = [s0,s1,s2,s3,s4];
+const hintText = ['','✦  toca para avanzar  ✦','✦  toca para avanzar  ✦','✦  toca para avanzar  ✦','✦  toca para fuegos artificiales  ✦'];
+const hint = document.getElementById('hint');
+
+function setScene(n) {
+  scEls.forEach((el,i) => el.classList.toggle('on', i===n));
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('act',i===n-1));
+  hint.textContent = hintText[n] || '';
+  scene = n; sTime = 0;
+
+  if (n === 0) {
+    document.body.classList.remove('open');
+  }
+  if (n === 1) {
+    document.body.classList.add('open');
+    // Burst fireworks on reveal
+    for (let i = 0; i < 6; i++) setTimeout(() =>
+      burst(W*.2+Math.random()*W*.6, H*.1+Math.random()*H*.4), i*180);
+  }
+  if (n === 2) {
+    twLine = 0; twChar = 0; twDone = false;
+    document.getElementById('msgEl').innerHTML = '';
+    setTimeout(typeStep, 600);
+  }
+  if (n === 3) {
+    roseP = 0;
+    typeRoseTitle();
+  }
+  if (n === 4) {
+    for (let i = 0; i < 10; i++)
+      setTimeout(() => burst(W*.1+Math.random()*W*.8, H*.05+Math.random()*H*.55), i*250);
+  }
+}
+
+// ─── Typewriter ───
+const lines = [
+  'Hoy el mundo te celebra,',
+  'pero yo te celebro <em>cada día</em>.',
+  '',
+  'Gracias por tu fuerza,',
+  'tu luz, tu risa,',
+  'y por todo lo que eres.',
+  '',
+  'Eres mi <em>favorita</em>.',
+  'Eres mi <em>todo</em>.',
+  'Eres mi <em>razón</em>.',
+];
+let twLine=0, twChar=0, twDone=false;
+function typeStep() {
+  if (twDone || scene !== 2) return;
+  const el = document.getElementById('msgEl');
+  if (twLine >= lines.length) { twDone=true; return; }
+  const line = lines[twLine];
+  if (twChar > line.length) { twChar=0; twLine++; setTimeout(typeStep,200); return; }
+  let html = '';
+  for (let l=0;l<twLine;l++) html += lines[l]==='' ? '<br>' : lines[l]+'<br>';
+  html += line.slice(0,twChar)+'<span class="caret"></span>';
+  el.innerHTML = html;
+  twChar++;
+  setTimeout(typeStep, 30+Math.random()*40);
+}
+
+// Rose title typewriter
+const roseTxt = '✿  Para ti, mi flor  ✿';
+let rtIdx = 0;
+function typeRoseTitle() {
+  const el = document.getElementById('roseTitle');
+  if (rtIdx >= roseTxt.length) return;
+  el.textContent = roseTxt.slice(0, ++rtIdx);
+  setTimeout(typeRoseTitle, 60+Math.random()*40);
+}
+
+// ═══════════════════════════════════════════════════════
+//  MAIN RENDER LOOP
+// ═══════════════════════════════════════════════════════
+let last = 0;
+function loop(ts) {
+  const dt = ts - last; last = ts;
+  if (scene < 1) { requestAnimationFrame(loop); return; }
+
+  sTime += dt;
+  // Auto-advance
+  const dur = scenes[scene]?.dur;
+  if (dur !== Infinity && sTime > dur) setScene(scene+1);
+
+  // ── Background ──
+  ctx.fillStyle = '#08020a';
+  ctx.fillRect(0,0,W,H);
+
+  // Orbs
+  orbs.forEach(o => {
+    o.x+=o.dx; o.y+=o.dy;
+    if(o.x<-o.r)o.x=W+o.r; if(o.x>W+o.r)o.x=-o.r;
+    if(o.y<-o.r)o.y=H+o.r; if(o.y>H+o.r)o.y=-o.r;
+    const g=ctx.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r);
+    g.addColorStop(0,`hsla(${o.hue},${o.sat}%,18%,.1)`);
+    g.addColorStop(1,'transparent');
+    ctx.beginPath(); ctx.arc(o.x,o.y,o.r,0,Math.PI*2);
+    ctx.fillStyle=g; ctx.fill();
+  });
+
+  // Dust particles
+  dust.forEach(d => { d.tick(); d.draw(); });
+
+  // Rose scene
+  if (scene === 3) {
+    roseP = Math.min(1, roseP + dt/4000);
+    roseA += dt * .00025;
+    drawRose(W/2, H/2 - 30, roseP, roseA);
+    pTimer += dt;
+    if (pTimer > 100) { petals.push(new Petal(W*.2+Math.random()*W*.6)); pTimer=0; }
+  }
+  if (scene >= 1 && scene !== 3) {
+    pTimer += dt;
+    if (pTimer > 320) { petals.push(new Petal()); pTimer=0; }
+  }
+
+  // Petals
+  for (let i=petals.length-1;i>=0;i--) {
+    petals[i].tick(); petals[i].draw();
+    if (petals[i].dead) petals.splice(i,1);
+  }
+
+  // Fireworks
+  for (let i=fw.length-1;i>=0;i--) {
+    fw[i].tick(); fw[i].draw();
+    if (fw[i].dead) fw.splice(i,1);
+  }
+
+  // Finale auto-fireworks
+  if (scene===4 && Math.random()<.012) {
+    burst(W*.1+Math.random()*W*.8, H*.05+Math.random()*H*.55);
+  }
+
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+// ═══════════════════════════════════════════════════════
+//  INPUT
+// ═══════════════════════════════════════════════════════
+function onTap(e) {
+  bootAudio();
+  const x = e.touches?.[0]?.clientX ?? e.clientX;
+  const y = e.touches?.[0]?.clientY ?? e.clientY;
+
+  if (scene === -1 || scene === 0) {
+    setScene(1);
+    return;
+  }
+
+  // Sparkle
+  const sparks = ['✨','💖','🌸','💫','⭐','🌷','❤️'];
+  const sp = document.createElement('div');
+  sp.className='spark';
+  sp.textContent = sparks[Math.random()*sparks.length|0];
+  sp.style.left = x+'px'; sp.style.top = y+'px';
+  document.body.appendChild(sp);
+  setTimeout(() => sp.remove(), 900);
+
+  // Firework at tap point
+  burst(x, y);
+
+  // Advance scene (with short lock to prevent double-tap)
+  if (scene >= 1 && scene < 4 && sTime > 1200) setScene(scene+1);
+}
+
+document.getElementById('tapBtn').addEventListener('click', onTap);
+document.addEventListener('touchstart', e => onTap(e), {passive:true});
+document.addEventListener('click', onTap);
+</script>
+</body>
+</html>
